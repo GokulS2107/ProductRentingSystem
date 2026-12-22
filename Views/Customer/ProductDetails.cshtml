@@ -1,0 +1,72 @@
+@model Product
+@{ ViewData["Title"] = Model.Title; var reviews = ViewBag.Reviews as List<Review>; var owner = ViewBag.Owner as ApplicationUser; }
+
+<div class="container py-5">
+    <div class="row g-4">
+        <div class="col-lg-6">
+            <img src="@Model.ImageUrl" class="img-fluid rounded-4 shadow-sm w-100" />
+        </div>
+        <div class="col-lg-6">
+            <h1 class="fw-bold">@Model.Title</h1>
+            <p class="text-muted"><i class="bi bi-geo-alt"></i> @Model.Location</p>
+            <div class="mb-3">
+                <span class="badge bg-warning text-dark"><i class="bi bi-star-fill"></i> @Model.AverageRating.ToString("0.0") (@Model.ReviewCount reviews)</span>
+            </div>
+            <p>@Model.Description</p>
+            <div class="card border-0 shadow-sm rounded-4 my-4">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between"><span>Daily Rate</span><strong class="text-primary fs-4">$@Model.PricePerDay</strong></div>
+                    <hr />
+                    <div class="d-flex justify-content-between"><span>Security Deposit</span><strong>$@Model.SecurityDeposit</strong></div>
+                </div>
+            </div>
+            <div class="d-flex gap-2">
+                <a asp-controller="Rental" asp-action="Booking" asp-route-id="@Model.Id" class="btn btn-primary btn-lg flex-grow-1">
+                    <i class="bi bi-calendar-check"></i> Rent Now
+                </a>
+                <button onclick="toggleWishlist('@Model.Id')" class="btn btn-outline-danger btn-lg">
+                    <i class="bi bi-heart"></i>
+                </button>
+            </div>
+            @if (owner != null)
+            {
+                <div class="mt-4">
+                    <p class="text-muted small">Listed by <strong>@owner.FullName</strong></p>
+                </div>
+            }
+        </div>
+    </div>
+
+    <hr class="my-5" />
+    <h3 class="fw-bold">Reviews</h3>
+    @if (reviews == null || !reviews.Any())
+    {
+        <p class="text-muted">No reviews yet.</p>
+    }
+    else
+    {
+        @foreach (var r in reviews)
+        {
+            <div class="card border-0 shadow-sm mb-3">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between">
+                        <strong>@r.CustomerName</strong>
+                        <span class="text-warning">@for (int i = 0; i < r.Rating; i++) { <i class="bi bi-star-fill"></i> }</span>
+                    </div>
+                    <p class="mb-0 mt-2">@r.Comment</p>
+                    <small class="text-muted">@r.CreatedAt.ToString("MMM dd, yyyy")</small>
+                </div>
+            </div>
+        }
+    }
+</div>
+
+@section Scripts {
+    <script>
+        function toggleWishlist(id) {
+            fetch('/Customer/ToggleWishlist?productId=' + id, { method: 'POST' })
+                .then(r => r.json())
+                .then(d => alert(d.inWishlist ? '❤️ Added to wishlist!' : 'Removed from wishlist'));
+        }
+    </script>
+}

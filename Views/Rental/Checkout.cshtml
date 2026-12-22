@@ -1,0 +1,145 @@
+@model CheckoutViewModel
+@{
+    ViewData["Title"] = "Checkout";
+}
+
+<div class="container py-5">
+    <div class="row g-4">
+
+        <!-- LEFT: Payment form -->
+        <div class="col-lg-7">
+            <div class="card border-0 shadow-lg rounded-4">
+                <div class="card-body p-4">
+                    <h3 class="fw-bold mb-4"><i class="bi bi-credit-card me-2"></i>Payment Information</h3>
+
+                    <form asp-action="ProcessPayment" method="post" novalidate data-validate-card data-single-submit>
+                        @Html.AntiForgeryToken()
+                        <input type="hidden" asp-for="RentalId" />
+
+                        <div asp-validation-summary="ModelOnly" class="text-danger small mb-3"></div>
+
+                        <!-- Payment method selector -->
+                        <label class="form-label fw-semibold mb-2">Choose Payment Method</label>
+                        <div class="row g-2 mb-4">
+                            @foreach (var m in Model.PaymentMethods)
+                            {
+                                <div class="col-md-6">
+                                    <input type="radio"
+                                           class="btn-check"
+                                           asp-for="PaymentMethod"
+                                           id="pm_@m.Code"
+                                           value="@m.Code"
+                                           autocomplete="off" />
+                                    <label class="btn btn-outline-primary w-100 py-3 text-start payment-option"
+                                           for="pm_@m.Code">
+                                        <i class="bi @m.IconOutline fs-5 me-2"></i> @m.Label
+                                    </label>
+                                </div>
+                            }
+                        </div>
+
+                        <!-- Card fields (shown when Card selected) -->
+                        <div id="cardFields" class="border rounded-3 p-3 mb-3" style="display:none;">
+                            <h6 class="fw-bold mb-3"><i class="bi bi-credit-card-2-front"></i> Card Details</h6>
+                            <div class="mb-3">
+                                <label asp-for="CardNumber" class="form-label"></label>
+                                <input asp-for="CardNumber" class="form-control form-control-lg"
+                                       placeholder="4242 4242 4242 4242" />
+                                <span asp-validation-for="CardNumber" class="text-danger small"></span>
+                            </div>
+                            <div class="mb-3">
+                                <label asp-for="CardHolderName" class="form-label"></label>
+                                <input asp-for="CardHolderName" class="form-control" placeholder="John Doe" />
+                                <span asp-validation-for="CardHolderName" class="text-danger small"></span>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label asp-for="ExpiryDate" class="form-label"></label>
+                                    <input asp-for="ExpiryDate" class="form-control" placeholder="12/28" />
+                                    <span asp-validation-for="ExpiryDate" class="text-danger small"></span>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label asp-for="Cvv" class="form-label"></label>
+                                    <input asp-for="Cvv" class="form-control" placeholder="123" />
+                                    <span asp-validation-for="Cvv" class="text-danger small"></span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- UPI fields -->
+                        <div id="upiFields" class="border rounded-3 p-3 mb-3" style="display:none;">
+                            <h6 class="fw-bold mb-3"><i class="bi bi-phone"></i> UPI Payment</h6>
+                            <input class="form-control" placeholder="yourname@upi" />
+                            <small class="text-muted">You will receive a payment request on your UPI app.</small>
+                        </div>
+
+                        <!-- PayPal info -->
+                        <div id="paypalFields" class="border rounded-3 p-3 mb-3" style="display:none;">
+                            <h6 class="fw-bold mb-3"><i class="bi bi-paypal"></i> PayPal</h6>
+                            <p class="text-muted small mb-0">You will be redirected to PayPal to complete payment.</p>
+                        </div>
+
+                        <!-- Cash info -->
+                        <div id="cashFields" class="border rounded-3 p-3 mb-3" style="display:none;">
+                            <h6 class="fw-bold mb-3"><i class="bi bi-cash-coin"></i> Cash on Delivery</h6>
+                            <p class="text-muted small mb-0">Pay in cash when the product is delivered.</p>
+                        </div>
+
+                        <button class="btn btn-success btn-lg w-100">
+                            <i class="bi bi-shield-check"></i>
+                            Pay $@Model.TotalAmount.ToString("0.00")
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- RIGHT: Order summary -->
+        <div class="col-lg-5">
+            <div class="card border-0 shadow-lg rounded-4 sticky-top" style="top:90px;">
+                <div class="card-body p-4">
+                    <h5 class="fw-bold mb-3">Order Summary</h5>
+
+                    <div class="d-flex mb-3">
+                        <img src="@Model.ProductImage"
+                             class="rounded-3 me-3"
+                             style="width:80px;height:80px;object-fit:cover;" />
+                        <div>
+                            <h6 class="fw-bold mb-1">@Model.ProductTitle</h6>
+                            <p class="text-muted small mb-0">
+                                <i class="bi bi-geo-alt"></i> @Model.ProductLocation
+                            </p>
+                        </div>
+                    </div>
+
+                    <hr />
+                    <p class="mb-1">
+                        <strong>Rental Period:</strong>
+                        @Model.StartDate.ToString("MMM dd") - @Model.EndDate.ToString("MMM dd, yyyy")
+                    </p>
+                    <p class="text-muted small">@Model.TotalDays day(s)</p>
+
+                    <hr />
+                    <div class="d-flex justify-content-between"><span>Daily rate</span><span>$@Model.DailyRate</span></div>
+                    <div class="d-flex justify-content-between"><span>Subtotal</span><span>$@Model.SubTotal</span></div>
+                    <div class="d-flex justify-content-between"><span>Security deposit</span><span>$@Model.SecurityDeposit</span></div>
+                    <hr />
+                    <div class="d-flex justify-content-between">
+                        <strong>Total</strong>
+                        <strong class="fs-5 text-primary">$@Model.TotalAmount</strong>
+                    </div>
+
+                    <div class="alert alert-info small mt-3 mb-0">
+                        <i class="bi bi-info-circle"></i>
+                        The security deposit is refundable upon product return in good condition.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script src="~/js/booking.js"></script>
+}

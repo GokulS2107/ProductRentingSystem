@@ -1,0 +1,58 @@
+@model List<Payment>
+@{
+    ViewData["Title"] = "Payment History";
+    Layout = "_CustomerLayout";
+}
+
+<div class="container py-5">
+    <h1 class="fw-bold mb-4">Payment History</h1>
+
+    @if (Model.Count == 0)
+    {
+        <div class="card border-0 shadow-sm rounded-4">
+            <div class="card-body text-center py-5">
+                <i class="bi bi-credit-card text-muted" style="font-size:3rem;"></i>
+                <h5 class="fw-bold mt-3">No payments yet</h5>
+                <p class="text-muted mb-0">Your completed and pending rental payments will appear here.</p>
+            </div>
+        </div>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table bg-white shadow-sm rounded-3 align-middle">
+                <thead class="table-light">
+                    <tr>
+                        <th>Date</th>
+                        <th>Transaction</th>
+                        <th>Rental</th>
+                        <th>Method</th>
+                        <th class="text-end">Amount</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var payment in Model)
+                    {
+                        var statusClass = payment.Status switch
+                        {
+                            "Completed" => "success",
+                            "Refunded" => "info",
+                            "Failed" => "danger",
+                            _ => "warning"
+                        };
+
+                        <tr>
+                            <td>@payment.CreatedAt.ToLocalTime().ToString("MMM dd, yyyy")</td>
+                            <td><code>@payment.TransactionId</code></td>
+                            <td><code>@payment.RentalId</code></td>
+                            <td>@payment.Method</td>
+                            <td class="text-end fw-bold">$@payment.Amount.ToString("0.00")</td>
+                            <td><span class="badge text-bg-@statusClass">@payment.Status</span></td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</div>

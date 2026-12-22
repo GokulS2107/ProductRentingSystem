@@ -1,0 +1,11 @@
+.vs/
+bin/
+obj/
+TestResults/
+*.user
+*.suo
+appsettings.*.json
+wwwroot/uploads/*
+!wwwroot/uploads/products/
+wwwroot/uploads/products/*
+!wwwroot/uploads/products/.gitkeep

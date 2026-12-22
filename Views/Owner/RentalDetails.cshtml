@@ -1,0 +1,22 @@
+@model Rental
+@{ ViewData["Title"] = "Rental Details"; var product = ViewBag.Product as Product; var customer = ViewBag.Customer as ApplicationUser; }
+
+<div class="container py-5">
+    <div class="row">
+        <div class="col-lg-8 mx-auto">
+            <div class="card border-0 shadow-lg rounded-4">
+                <div class="card-body p-4">
+                    <h3 class="fw-bold mb-4">Rental Details</h3>
+                    @if (product != null) { <p><strong>Product:</strong> @product.Title</p> }
+                    @if (customer != null) { <p><strong>Customer:</strong> @customer.FullName (@customer.Email)</p> }
+                    <p><strong>Dates:</strong> @Model.StartDate.ToString("MMM dd") - @Model.EndDate.ToString("MMM dd, yyyy")</p>
+                    <p><strong>Duration:</strong> @Model.TotalDays days</p>
+                    <p><strong>Total:</strong> $@Model.TotalAmount</p>
+                    <p><strong>Address:</strong> @Model.DeliveryAddress</p>
+                    <p><strong>Notes:</strong> @Model.Notes</p>
+                    <p><strong>Status:</strong> <span class="badge badge-soft-primary">@Model.Status</span></p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,376 @@
+/* ============================================================
+   ADMIN PANEL STYLES
+   Used by _AdminLayout.cshtml
+   Theme: dark sidebar + light content + purple accents
+   ============================================================ */
+
+body.admin-body,
+body:has(.admin-sidebar) {
+    background: #f1f4f9;
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+/* ---------- Sidebar ---------- */
+.admin-sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: 250px;
+    background: linear-gradient(180deg, #1e1e2f 0%, #2c2c54 100%);
+    color: #fff;
+    z-index: 1030;
+    transition: transform .25s ease;
+    overflow-y: auto;
+    box-shadow: 2px 0 12px rgba(0, 0, 0, .08);
+}
+
+    .admin-sidebar::-webkit-scrollbar {
+        width: 6px;
+    }
+
+    .admin-sidebar::-webkit-scrollbar-thumb {
+        background: rgba(255, 255, 255, .12);
+        border-radius: 3px;
+    }
+
+    .admin-sidebar .brand {
+        padding: 1.25rem 1.5rem;
+        font-size: 1.3rem;
+        font-weight: 800;
+        border-bottom: 1px solid rgba(255, 255, 255, .08);
+        color: #fff;
+        text-decoration: none;
+        display: block;
+        letter-spacing: -.4px;
+    }
+
+        .admin-sidebar .brand:hover {
+            color: #fff;
+        }
+
+        .admin-sidebar .brand .text-info {
+            color: #7dd3fc !important;
+            font-weight: 600;
+        }
+
+    .admin-sidebar .nav-link {
+        color: rgba(255, 255, 255, .75);
+        padding: .75rem 1.5rem;
+        border-radius: 0;
+        display: flex;
+        align-items: center;
+        gap: .75rem;
+        font-size: .95rem;
+        font-weight: 500;
+        transition: background .2s, color .2s, border-left .2s;
+        border-left: 3px solid transparent;
+    }
+
+        .admin-sidebar .nav-link i {
+            font-size: 1.1rem;
+            width: 22px;
+            text-align: center;
+        }
+
+        .admin-sidebar .nav-link:hover {
+            background: rgba(255, 255, 255, .08);
+            color: #fff;
+        }
+
+        .admin-sidebar .nav-link.active {
+            background: rgba(102, 126, 234, .22);
+            color: #fff;
+            border-left-color: #667eea;
+            font-weight: 600;
+        }
+
+    .admin-sidebar hr {
+        margin: .75rem 1.5rem;
+        opacity: .15;
+    }
+
+/* ---------- Main wrapper ---------- */
+.admin-main {
+    margin-left: 250px;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* ---------- Top bar ---------- */
+.admin-topbar {
+    background: #fff;
+    box-shadow: 0 1px 6px rgba(0, 0, 0, .05);
+    padding: .85rem 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 1020;
+}
+
+    .admin-topbar h5 {
+        font-weight: 700;
+        color: #1e1e2f;
+        margin: 0;
+    }
+
+    .admin-topbar .btn-light {
+        background: #f1f4f9;
+        border: none;
+        border-radius: 10px;
+    }
+
+        .admin-topbar .btn-light:hover {
+            background: #e6ebf3;
+        }
+
+    .admin-topbar .dropdown-menu {
+        border: none;
+        border-radius: 12px;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, .12);
+        padding: .5rem;
+    }
+
+    .admin-topbar .dropdown-item {
+        border-radius: 8px;
+        padding: .55rem .8rem;
+        font-size: .92rem;
+    }
+
+/* ---------- Content ---------- */
+.admin-content {
+    padding: 1.5rem;
+    flex: 1;
+}
+
+    .admin-content h1 {
+        font-weight: 800;
+        letter-spacing: -.5px;
+        color: #1e1e2f;
+    }
+
+    .admin-content h3,
+    .admin-content h4,
+    .admin-content h5 {
+        color: #1e1e2f;
+    }
+
+    /* ---------- Stat cards ---------- */
+    .admin-content .stat-card {
+        border: none;
+        border-radius: 16px;
+        background: #fff;
+        box-shadow: 0 4px 16px rgba(0, 0, 0, .05);
+        padding: 1.5rem;
+        transition: transform .2s, box-shadow .2s;
+    }
+
+        .admin-content .stat-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 24px rgba(0, 0, 0, .09);
+        }
+
+    .admin-content .stat-icon {
+        width: 56px;
+        height: 56px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 14px;
+        font-size: 1.55rem;
+        flex-shrink: 0;
+    }
+
+    .admin-content .stat-blue {
+        background: rgba(13, 110, 253, .1);
+        color: #0d6efd;
+    }
+
+    .admin-content .stat-green {
+        background: rgba(25, 135, 84, .1);
+        color: #198754;
+    }
+
+    .admin-content .stat-orange {
+        background: rgba(253, 126, 20, .1);
+        color: #fd7e14;
+    }
+
+    .admin-content .stat-purple {
+        background: rgba(111, 66, 193, .1);
+        color: #6f42c1;
+    }
+
+    /* ---------- Cards ---------- */
+    .admin-content .card {
+        border: none;
+        border-radius: 16px;
+        box-shadow: 0 4px 16px rgba(0, 0, 0, .05);
+    }
+
+    .admin-content .card-body {
+        padding: 1.35rem;
+    }
+
+    .admin-content .card.border-start {
+        border-left-width: 4px !important;
+    }
+
+    /* ---------- Tables ---------- */
+    .admin-content .table {
+        border-radius: 14px;
+        overflow: hidden;
+        border-collapse: separate;
+        border-spacing: 0;
+        margin-bottom: 0;
+    }
+
+        .admin-content .table thead th {
+            background: #f1f4f9;
+            color: #555;
+            font-weight: 700;
+            font-size: .8rem;
+            text-transform: uppercase;
+            letter-spacing: .4px;
+            border: none;
+            padding: 1rem .85rem;
+        }
+
+        .admin-content .table tbody td {
+            vertical-align: middle;
+            border-color: #eef1f6;
+            padding: .85rem;
+            font-size: .93rem;
+        }
+
+        .admin-content .table tbody tr:hover {
+            background: #fafbff;
+        }
+
+        .admin-content .table code {
+            color: #764ba2;
+            background: rgba(118, 75, 162, .08);
+            padding: 2px 6px;
+            border-radius: 5px;
+            font-size: .82rem;
+        }
+
+    /* ---------- Badges ---------- */
+    .admin-content .badge {
+        font-weight: 600;
+        padding: .4rem .7rem;
+        border-radius: 8px;
+        font-size: .75rem;
+        letter-spacing: .3px;
+    }
+
+    /* ---------- Buttons ---------- */
+    .admin-content .btn {
+        border-radius: 10px;
+        font-weight: 600;
+        transition: transform .15s, box-shadow .15s;
+    }
+
+        .admin-content .btn:hover {
+            transform: translateY(-1px);
+        }
+
+    .admin-content .btn-primary {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        border: none;
+    }
+
+        .admin-content .btn-primary:hover {
+            background: linear-gradient(135deg, #5a6fd8 0%, #6a3f96 100%);
+            box-shadow: 0 6px 16px rgba(102, 126, 234, .35);
+        }
+
+    .admin-content .btn-sm {
+        padding: .35rem .75rem;
+        font-size: .82rem;
+    }
+
+    /* ---------- Quick-actions pills ---------- */
+    .admin-content .quick-actions .btn {
+        border-radius: 999px;
+        padding: .45rem 1rem;
+        font-size: .85rem;
+    }
+
+    /* ---------- Alerts ---------- */
+    .admin-content .alert {
+        border: none;
+        border-radius: 12px;
+        font-size: .93rem;
+    }
+
+    .admin-content .alert-success {
+        background: #e7f6ec;
+        color: #146c43;
+    }
+
+    /* ---------- Forms ---------- */
+    .admin-content .form-control,
+    .admin-content .form-select {
+        border-radius: 10px;
+        border: 1px solid #dce1ea;
+        padding: .65rem .9rem;
+        font-size: .93rem;
+    }
+
+        .admin-content .form-control:focus,
+        .admin-content .form-select:focus {
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, .15);
+        }
+
+    .admin-content .form-label {
+        font-weight: 600;
+        font-size: .86rem;
+        color: #444;
+        margin-bottom: .35rem;
+    }
+
+/* ---------- Footer ---------- */
+.admin-main footer {
+    background: #fff;
+    border-top: 1px solid #e9edf3;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 991.98px) {
+    .admin-sidebar {
+        transform: translateX(-100%);
+    }
+
+        .admin-sidebar.show {
+            transform: translateX(0);
+        }
+
+    .admin-main {
+        margin-left: 0;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .admin-content {
+        padding: 1rem;
+    }
+
+        .admin-content h1 {
+            font-size: 1.55rem;
+        }
+
+        .admin-content .stat-card {
+            padding: 1.15rem;
+        }
+
+        .admin-content .stat-icon {
+            width: 46px;
+            height: 46px;
+            font-size: 1.25rem;
+        }
+}

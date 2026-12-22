@@ -1,0 +1,25 @@
+@model List<Review>
+@{ ViewData["Title"] = "My Reviews"; var products = ViewBag.Products as Dictionary<string, Product>; }
+
+<div class="container py-5">
+    <h1 class="fw-bold mb-4">My Reviews</h1>
+    @if (!Model.Any())
+    {
+        <div class="alert alert-info">You haven't written any reviews yet.</div>
+    }
+    else
+    {
+        @foreach (var r in Model)
+        {
+            var p = products != null && products.ContainsKey(r.ProductId) ? products[r.ProductId] : null;
+            <div class="card border-0 shadow-sm mb-3 rounded-4">
+                <div class="card-body">
+                    <h6 class="fw-bold">@(p?.Title ?? "Product")</h6>
+                    <div class="text-warning">@for (int i = 0; i < r.Rating; i++) { <i class="bi bi-star-fill"></i> }</div>
+                    <p class="mt-2">@r.Comment</p>
+                    <small class="text-muted">@r.CreatedAt.ToString("MMM dd, yyyy")</small>
+                </div>
+            </div>
+        }
+    }
+</div>

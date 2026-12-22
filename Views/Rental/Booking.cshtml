@@ -1,0 +1,62 @@
+@model RentalViewModel
+@{ ViewData["Title"] = "Book Rental"; }
+
+<div class="container py-5">
+    <div class="row">
+        <div class="col-lg-7">
+            <div class="card border-0 shadow-lg rounded-4">
+                <div class="card-body p-4">
+                    <h3 class="fw-bold mb-4">Book: @Model.ProductTitle</h3>
+                    <form method="post" data-validate-dates data-single-submit>
+                        <input type="hidden" asp-for="ProductId" />
+                        <input type="hidden" asp-for="ProductTitle" />
+                        <input type="hidden" asp-for="DailyRate" />
+                        <input type="hidden" asp-for="SecurityDeposit" />
+
+                        <div asp-validation-summary="All" class="text-danger small mb-3"></div>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Start Date</label>
+                                <input asp-for="StartDate" type="date" class="form-control form-control-lg"
+                                       data-daily-rate="@Model.DailyRate"
+                                       data-deposit="@Model.SecurityDeposit" />
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">End Date</label>
+                                <input asp-for="EndDate" type="date" class="form-control form-control-lg" />
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Delivery Address</label>
+                            <input asp-for="DeliveryAddress" class="form-control form-control-lg" placeholder="Enter address" />
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Notes (optional)</label>
+                            <textarea asp-for="Notes" class="form-control" rows="2"></textarea>
+                        </div>
+                        <button class="btn btn-primary btn-lg w-100">Continue to Payment</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-5">
+            <div class="card border-0 shadow-lg rounded-4 sticky-top" style="top:90px;">
+                <div class="card-body p-4">
+                    <h5 class="fw-bold">Price Summary</h5>
+                    <hr />
+                    <div class="d-flex justify-content-between"><span>Daily rate</span><strong>$@Model.DailyRate</strong></div>
+                    <div class="d-flex justify-content-between mt-2"><span>Number of days</span><strong id="days">@Model.TotalDays</strong></div>
+                    <div class="d-flex justify-content-between mt-2"><span>Subtotal</span><strong id="subtotal">$@Model.SubTotal</strong></div>
+                    <div class="d-flex justify-content-between mt-2"><span>Security deposit</span><strong>$@Model.SecurityDeposit</strong></div>
+                    <hr />
+                    <div class="d-flex justify-content-between"><span class="fw-bold">Total</span><strong class="fs-4 text-primary" id="total">$@Model.TotalAmount</strong></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script src="~/js/booking.js"></script>
+}

@@ -1,0 +1,48 @@
+@model List<Rental>
+@{ ViewData["Title"] = "Rental Requests"; var products = ViewBag.Products as Dictionary<string, Product>; var users = ViewBag.Users as Dictionary<string, ApplicationUser>; }
+
+<div class="container py-5">
+    <h1 class="fw-bold mb-4">Rental Requests</h1>
+    @if (!Model.Any())
+    {
+        <div class="alert alert-info">No rental requests yet.</div>
+    }
+    else
+    {
+        @foreach (var r in Model)
+        {
+            var p = products != null && products.ContainsKey(r.ProductId) ? products[r.ProductId] : null;
+            var c = users != null && users.ContainsKey(r.CustomerId) ? users[r.CustomerId] : null;
+            <div class="card border-0 shadow-sm mb-3 rounded-4">
+                <div class="card-body">
+                    <div class="row align-items-center">
+                        <div class="col-md-3">
+                            <h6 class="fw-bold mb-1">@(p?.Title ?? "Product")</h6>
+                            <p class="text-muted small mb-0">Customer: @(c?.FullName ?? "N/A")</p>
+                        </div>
+                        <div class="col-md-3">
+                            <p class="small mb-0">@r.StartDate.ToString("MMM dd") - @r.EndDate.ToString("MMM dd")</p>
+                            <p class="small text-muted mb-0">@r.TotalDays days</p>
+                        </div>
+                        <div class="col-md-2"><strong>$@r.TotalAmount</strong></div>
+                        <div class="col-md-2">
+                            <span class="badge badge-soft-@(r.Status == "Completed" ? "success" : r.Status == "Pending" ? "warning" : r.Status == "Rejected" ? "danger" : "primary")">@r.Status</span>
+                        </div>
+                        <div class="col-md-2 text-end">
+                            @if (r.Status == "Pending")
+                            {
+                                <form asp-action="ApproveRental" asp-route-id="@r.Id" method="post" class="d-inline">
+                                    <button class="btn btn-sm btn-success">Approve</button>
+                                </form>
+                                <form asp-action="RejectRental" asp-route-id="@r.Id" method="post" class="d-inline">
+                                    <button class="btn btn-sm btn-danger">Reject</button>
+                                </form>
+                            }
+                            <a asp-action="RentalDetails" asp-route-id="@r.Id" class="btn btn-sm btn-outline-primary">View</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    }
+</div>

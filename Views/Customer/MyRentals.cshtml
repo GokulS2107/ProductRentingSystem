@@ -1,0 +1,40 @@
+@model List<Rental>
+@{ ViewData["Title"] = "My Rentals"; var products = ViewBag.Products as Dictionary<string, Product>; }
+
+<div class="container py-5">
+    <h1 class="fw-bold mb-4">My Rentals</h1>
+    @if (!Model.Any())
+    {
+        <div class="alert alert-info">No rentals yet.</div>
+    }
+    else
+    {
+        @foreach (var r in Model)
+        {
+            var product = products != null && products.ContainsKey(r.ProductId) ? products[r.ProductId] : null;
+            <div class="card border-0 shadow-sm mb-3 rounded-4">
+                <div class="card-body">
+                    <div class="row align-items-center">
+                        <div class="col-md-2">
+                            @if (product != null)
+                            {
+                                <img src="@product.ImageUrl" class="img-fluid rounded-3" style="height:80px;width:100%;object-fit:cover;" />
+                            }
+                        </div>
+                        <div class="col-md-4">
+                            <h6 class="fw-bold mb-1">@(product?.Title ?? "Product")</h6>
+                            <p class="text-muted small mb-0">@r.StartDate.ToString("MMM dd") - @r.EndDate.ToString("MMM dd, yyyy") (@r.TotalDays days)</p>
+                        </div>
+                        <div class="col-md-2"><strong>$@r.TotalAmount</strong></div>
+                        <div class="col-md-2">
+                            <span class="badge badge-soft-@(r.Status == "Completed" ? "success" : r.Status == "Pending" ? "warning" : r.Status == "Rejected" ? "danger" : "primary")">@r.Status</span>
+                        </div>
+                        <div class="col-md-2 text-end">
+                            <a asp-action="RentalDetails" asp-route-id="@r.Id" class="btn btn-sm btn-outline-primary">View</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    }
+</div>

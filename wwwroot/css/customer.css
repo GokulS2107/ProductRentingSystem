@@ -1,0 +1,299 @@
+/* ============================================================
+   CUSTOMER PANEL STYLES
+   Used by _CustomerLayout.cshtml
+   ============================================================ */
+
+.customer-body {
+    background: #f8f9fa;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+.customer-main {
+    flex: 1;
+}
+
+/* ---------- Navbar ---------- */
+.customer-body .navbar {
+    padding-top: .75rem;
+    padding-bottom: .75rem;
+}
+
+    .customer-body .navbar .nav-link {
+        color: rgba(255, 255, 255, .85) !important;
+        font-weight: 500;
+        font-size: .95rem;
+        padding: .5rem .85rem !important;
+        border-radius: 8px;
+        transition: background .2s, color .2s;
+        display: inline-flex;
+        align-items: center;
+        gap: .4rem;
+    }
+
+        .customer-body .navbar .nav-link:hover {
+            color: #fff !important;
+            background: rgba(255, 255, 255, .12);
+        }
+
+        .customer-body .navbar .nav-link.active {
+            color: #fff !important;
+            background: rgba(255, 255, 255, .18);
+            font-weight: 600;
+        }
+
+.customer-body .navbar-brand {
+    font-size: 1.35rem;
+    letter-spacing: -.5px;
+}
+
+.customer-body .navbar .dropdown-menu {
+    border: none;
+    border-radius: 12px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, .12);
+    padding: .5rem;
+}
+
+.customer-body .navbar .dropdown-item {
+    border-radius: 8px;
+    padding: .55rem .8rem;
+    font-size: .92rem;
+}
+
+    .customer-body .navbar .dropdown-item:hover {
+        background: rgba(102, 126, 234, .08);
+    }
+
+/* ---------- Page container ---------- */
+.customer-main .container {
+    padding-top: .5rem;
+    padding-bottom: .5rem;
+}
+
+.customer-main h1 {
+    font-weight: 800;
+    letter-spacing: -.5px;
+    color: #1e1e2f;
+}
+
+.customer-main h3,
+.customer-main h4,
+.customer-main h5 {
+    color: #1e1e2f;
+}
+
+/* ---------- Product cards ---------- */
+.customer-main .product-card {
+    border-radius: 16px;
+    border: none;
+    overflow: hidden;
+    transition: transform .25s ease, box-shadow .25s ease;
+}
+
+    .customer-main .product-card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 14px 32px rgba(0, 0, 0, .12) !important;
+    }
+
+    .customer-main .product-card img {
+        height: 200px;
+        width: 100%;
+        object-fit: cover;
+    }
+
+    .customer-main .product-card .card-body {
+        padding: 1.1rem;
+    }
+
+    .customer-main .product-card h6 {
+        font-size: .98rem;
+        margin-bottom: .4rem;
+    }
+
+/* ---------- Rental status badges ---------- */
+.customer-main .badge {
+    font-weight: 600;
+    padding: .4rem .7rem;
+    border-radius: 8px;
+    font-size: .75rem;
+    letter-spacing: .3px;
+}
+
+/* ---------- Tables ---------- */
+.customer-main .table {
+    border-radius: 14px;
+    overflow: hidden;
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+    .customer-main .table thead th {
+        background: #f1f4f9;
+        color: #555;
+        font-weight: 600;
+        font-size: .82rem;
+        text-transform: uppercase;
+        letter-spacing: .4px;
+        border: none;
+        padding: 1rem .85rem;
+    }
+
+    .customer-main .table tbody td {
+        vertical-align: middle;
+        border-color: #eef1f6;
+        padding: .85rem;
+        font-size: .93rem;
+    }
+
+    .customer-main .table tbody tr:hover {
+        background: #fafbff;
+    }
+
+/* ---------- Buttons ---------- */
+.customer-main .btn {
+    border-radius: 10px;
+    font-weight: 600;
+    transition: transform .15s, box-shadow .15s;
+}
+
+    .customer-main .btn:hover {
+        transform: translateY(-1px);
+    }
+
+.customer-main .btn-primary {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border: none;
+}
+
+    .customer-main .btn-primary:hover {
+        background: linear-gradient(135deg, #5a6fd8 0%, #6a3f96 100%);
+        box-shadow: 0 6px 16px rgba(102, 126, 234, .35);
+    }
+
+/* ---------- Stat cards ---------- */
+.customer-main .stat-card {
+    border-radius: 18px;
+    background: #fff;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, .06);
+    padding: 1.5rem;
+    transition: transform .2s, box-shadow .2s;
+}
+
+    .customer-main .stat-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 10px 24px rgba(0, 0, 0, .09);
+    }
+
+.customer-main .stat-icon {
+    width: 58px;
+    height: 58px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 14px;
+    font-size: 1.6rem;
+    flex-shrink: 0;
+}
+
+.customer-main .stat-blue {
+    background: rgba(13, 110, 253, .1);
+    color: #0d6efd;
+}
+
+.customer-main .stat-green {
+    background: rgba(25, 135, 84, .1);
+    color: #198754;
+}
+
+.customer-main .stat-orange {
+    background: rgba(253, 126, 20, .1);
+    color: #fd7e14;
+}
+
+.customer-main .stat-purple {
+    background: rgba(111, 66, 193, .1);
+    color: #6f42c1;
+}
+
+/* ---------- Alerts ---------- */
+.customer-main .alert {
+    border: none;
+    border-radius: 12px;
+    font-size: .93rem;
+}
+
+.customer-main .alert-success {
+    background: #e7f6ec;
+    color: #146c43;
+}
+
+.customer-main .alert-info {
+    background: #e8f1ff;
+    color: #084298;
+}
+
+/* ---------- Forms ---------- */
+.customer-main .form-control,
+.customer-main .form-select {
+    border-radius: 10px;
+    border: 1px solid #dce1ea;
+    padding: .7rem .95rem;
+    font-size: .95rem;
+}
+
+    .customer-main .form-control:focus,
+    .customer-main .form-select:focus {
+        border-color: #667eea;
+        box-shadow: 0 0 0 3px rgba(102, 126, 234, .15);
+    }
+
+.customer-main .form-label {
+    font-weight: 600;
+    font-size: .88rem;
+    color: #444;
+    margin-bottom: .35rem;
+}
+
+/* ---------- Empty states ---------- */
+.customer-main .empty-state {
+    text-align: center;
+    padding: 3rem 1rem;
+    color: #888;
+}
+
+    .customer-main .empty-state i {
+        font-size: 3.5rem;
+        opacity: .35;
+        margin-bottom: 1rem;
+        display: block;
+    }
+
+/* ---------- Responsive tweaks ---------- */
+@media (max-width: 991.98px) {
+    .customer-body .navbar .nav-link.active {
+        border-left: 3px solid #fff;
+        background: rgba(255, 255, 255, .15);
+    }
+
+    .customer-main .product-card img {
+        height: 220px;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .customer-main h1 {
+        font-size: 1.6rem;
+    }
+
+    .customer-main .stat-card {
+        padding: 1.15rem;
+    }
+
+    .customer-main .stat-icon {
+        width: 48px;
+        height: 48px;
+        font-size: 1.3rem;
+    }
+}

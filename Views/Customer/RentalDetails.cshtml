@@ -1,0 +1,62 @@
+@model Rental
+@{ ViewData["Title"] = "Rental Details"; var product = ViewBag.Product as Product; }
+
+<div class="container py-5">
+    <div class="row">
+        <div class="col-lg-8 mx-auto">
+            <div class="card border-0 shadow-lg rounded-4">
+                <div class="card-body p-4">
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <h3 class="fw-bold mb-0">Rental #@Model.Id.Substring(0, 8)</h3>
+                        <span class="badge badge-soft-@(Model.Status == "Completed" ? "success" : Model.Status == "Pending" ? "warning" : Model.Status == "Rejected" ? "danger" : "primary") fs-6">@Model.Status</span>
+                    </div>
+                    @if (product != null)
+                    {
+                        <div class="d-flex mb-4">
+                            <img src="@product.ImageUrl" class="rounded-3 me-3" style="height:100px;width:140px;object-fit:cover;" />
+                            <div>
+                                <h5 class="fw-bold">@product.Title</h5>
+                                <p class="text-muted mb-0">@product.Location</p>
+                            </div>
+                        </div>
+                    }
+                    <div class="row mb-3">
+                        <div class="col-md-6"><strong>Start:</strong> @Model.StartDate.ToString("MMMM dd, yyyy")</div>
+                        <div class="col-md-6"><strong>End:</strong> @Model.EndDate.ToString("MMMM dd, yyyy")</div>
+                    </div>
+                    <div class="row mb-3">
+                        <div class="col-md-6"><strong>Duration:</strong> @Model.TotalDays days</div>
+                        <div class="col-md-6"><strong>Daily Rate:</strong> $@Model.DailyRate</div>
+                    </div>
+                    <hr />
+                    <div class="d-flex justify-content-between"><span>Subtotal</span><span>$@Model.SubTotal</span></div>
+                    <div class="d-flex justify-content-between"><span>Security Deposit</span><span>$@Model.SecurityDeposit</span></div>
+                    <div class="d-flex justify-content-between"><strong>Total</strong><strong class="text-primary">$@Model.TotalAmount</strong></div>
+
+                    @if (Model.Status == "Completed")
+                    {
+                        <hr />
+                        <h5 class="fw-bold">Leave a Review</h5>
+                        <form asp-controller="Customer" asp-action="SubmitReview" method="post">
+                            <input type="hidden" name="rentalId" value="@Model.Id" />
+                            <div class="mb-2">
+                                <label>Rating</label>
+                                <select name="rating" class="form-select">
+                                    <option value="5">⭐⭐⭐⭐⭐ Excellent</option>
+                                    <option value="4">⭐⭐⭐⭐ Good</option>
+                                    <option value="3">⭐⭐⭐ Average</option>
+                                    <option value="2">⭐⭐ Poor</option>
+                                    <option value="1">⭐ Terrible</option>
+                                </select>
+                            </div>
+                            <div class="mb-2">
+                                <textarea name="comment" class="form-control" rows="3" placeholder="Share your experience..." required></textarea>
+                            </div>
+                            <button class="btn btn-primary">Submit Review</button>
+                        </form>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

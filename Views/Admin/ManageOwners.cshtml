@@ -1,0 +1,36 @@
+@model List<ApplicationUser>
+@{ ViewData["Title"] = "Manage Owners"; }
+
+<div class="container py-5">
+    <h1 class="fw-bold mb-4">Manage Owners</h1>
+    <div class="table-responsive">
+        <table class="table bg-white shadow-sm rounded-3">
+            <thead class="table-light">
+                <tr><th>Name</th><th>Email</th><th>Phone</th><th>Approved</th><th>Status</th><th></th></tr>
+            </thead>
+            <tbody>
+                @foreach (var u in Model)
+                {
+                    <tr>
+                        <td>@u.FullName</td>
+                        <td>@u.Email</td>
+                        <td>@u.PhoneNumber</td>
+                        <td><span class="badge badge-soft-@(u.IsApproved ? "success" : "warning")">@(u.IsApproved ? "Approved" : "Pending")</span></td>
+                        <td><span class="badge badge-soft-@(u.IsActive ? "success" : "danger")">@(u.IsActive ? "Active" : "Inactive")</span></td>
+                        <td>
+                            @if (!u.IsApproved)
+                            {
+                                <form asp-action="ApproveOwner" asp-route-id="@u.Id" method="post" class="d-inline">
+                                    <button class="btn btn-sm btn-success">Approve</button>
+                                </form>
+                            }
+                            <form asp-action="ToggleUser" asp-route-id="@u.Id" method="post" class="d-inline">
+                                <button class="btn btn-sm btn-outline-warning">@(u.IsActive ? "Deactivate" : "Activate")</button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

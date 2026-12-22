@@ -1,0 +1,28 @@
+@model List<Product>
+@{ ViewData["Title"] = "Wishlist"; }
+
+<div class="container py-5">
+    <h1 class="fw-bold mb-4">My Wishlist</h1>
+    @if (!Model.Any())
+    {
+        <div class="alert alert-info">Your wishlist is empty.</div>
+    }
+    else
+    {
+        <div class="row g-4">
+            @foreach (var p in Model)
+            {
+                <div class="col-md-6 col-lg-3">
+                    <div class="card product-card h-100 shadow-sm">
+                        <img src="@p.ImageUrl" />
+                        <div class="card-body">
+                            <h6 class="fw-bold text-truncate">@p.Title</h6>
+                            <span class="fw-bold text-primary">$@p.PricePerDay/day</span>
+                            <a asp-action="ProductDetails" asp-route-id="@p.Id" class="btn btn-primary btn-sm w-100 mt-2">View</a>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+</div>

@@ -1,0 +1,35 @@
+@model List<Product>
+@{ ViewData["Title"] = "Manage Products"; }
+
+<div class="container py-5">
+    <h1 class="fw-bold mb-4">Manage Products</h1>
+    <div class="table-responsive">
+        <table class="table bg-white shadow-sm rounded-3">
+            <thead class="table-light">
+                <tr><th>Image</th><th>Title</th><th>Price/Day</th><th>Status</th><th></th></tr>
+            </thead>
+            <tbody>
+                @foreach (var p in Model)
+                {
+                    <tr>
+                        <td><img src="@p.ImageUrl" style="width:60px;height:60px;object-fit:cover;border-radius:8px;" /></td>
+                        <td>@p.Title</td>
+                        <td>$@p.PricePerDay</td>
+                        <td><span class="badge badge-soft-@(p.IsApproved ? "success" : "warning")">@(p.IsApproved ? "Approved" : "Pending")</span></td>
+                        <td>
+                            @if (!p.IsApproved)
+                            {
+                                <form asp-action="ApproveProduct" asp-route-id="@p.Id" method="post" class="d-inline">
+                                    <button class="btn btn-sm btn-success">Approve</button>
+                                </form>
+                            }
+                            <form asp-action="DeleteProduct" asp-route-id="@p.Id" method="post" class="d-inline" onsubmit="return confirm('Delete?')">
+                                <button class="btn btn-sm btn-danger">Delete</button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

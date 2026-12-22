@@ -1,0 +1,49 @@
+@model ProductViewModel
+@{ ViewData["Title"] = "Edit Product"; var categories = ViewBag.Categories as List<Category>; }
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card border-0 shadow-lg rounded-4">
+                <div class="card-body p-4">
+                    <h3 class="fw-bold mb-4">Edit Product</h3>
+                    <form asp-action="EditProduct" asp-route-id="@Model.Id" method="post" enctype="multipart/form-data">
+                        <input type="hidden" asp-for="Id" />
+                        <div asp-validation-summary="All" class="text-danger small mb-3"></div>
+                        <div class="mb-3"><label>Title</label><input asp-for="Title" class="form-control form-control-lg" /></div>
+                        <div class="mb-3"><label>Description</label><textarea asp-for="Description" class="form-control" rows="3"></textarea></div>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label>Category</label>
+                                <select asp-for="CategoryId" class="form-select">
+                                    @foreach (var c in categories ?? new())
+                                    {
+                                        <option value="@c.Id" selected="@(Model.CategoryId == c.Id)">@c.Name</option>
+                                    }
+                                </select>
+                            </div>
+                            <div class="col-md-6 mb-3"><label>Location</label><input asp-for="Location" class="form-control" /></div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-4 mb-3"><label>Price/Day</label><input asp-for="PricePerDay" type="number" step="0.01" class="form-control" /></div>
+                            <div class="col-md-4 mb-3"><label>Price/Week</label><input asp-for="PricePerWeek" type="number" step="0.01" class="form-control" /></div>
+                            <div class="col-md-4 mb-3"><label>Price/Month</label><input asp-for="PricePerMonth" type="number" step="0.01" class="form-control" /></div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-3"><label>Deposit</label><input asp-for="SecurityDeposit" type="number" step="0.01" class="form-control" /></div>
+                            <div class="col-md-6 mb-3"><label>Stock</label><input asp-for="StockQuantity" type="number" class="form-control" /></div>
+                        </div>
+                        <div class="mb-3"><label>Image URL</label><input asp-for="ImageUrl" class="form-control" /></div>
+                        <div class="mb-4"><label>Or Upload New Image</label><input asp-for="ImageFile" type="file" class="form-control" accept="image/*" /></div>
+                        <button class="btn btn-primary btn-lg w-100">Save Changes</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+                        @section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script src="~/js/validation.js"></script>
+}

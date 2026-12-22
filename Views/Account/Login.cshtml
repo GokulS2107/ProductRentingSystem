@@ -1,0 +1,37 @@
+@model LoginViewModel
+@{ ViewData["Title"] = "Login"; }
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6 col-lg-5">
+            <div class="card shadow-lg border-0 rounded-4">
+                <div class="card-body p-5">
+                    <h3 class="fw-bold text-center mb-4">Welcome Back</h3>
+                    <form asp-action="Login" method="post">
+                        <div asp-validation-summary="All" class="text-danger small mb-3"></div>
+                        <div class="mb-3">
+                            <label class="form-label">Email</label>
+                            <input asp-for="Email" class="form-control form-control-lg" placeholder="you@example.com" />
+                        </div>
+                        <div class="mb-4">
+                            <label class="form-label">Password</label>
+                            <input asp-for="Password" type="password" class="form-control form-control-lg" placeholder="••••••••" />
+                        </div>
+                        <button class="btn btn-primary btn-lg w-100 mb-3">Sign In</button>
+                        <p class="text-center text-muted small">Don't have an account? <a asp-action="Register">Sign up</a></p>
+                        <div class="d-flex justify-content-end mb-3">
+    <a asp-action="ForgotPassword" class="text-decoration-none small">Forgot password?</a>
+</div>
+                    </form>
+                    <hr />
+                    <div class="small text-muted text-center">
+                        <strong>Demo Accounts:</strong><br />
+                        Admin: admin@rentit.com / Admin@@123<br />
+                        Owner: owner@rentit.com / Owner@@123<br />
+                        Customer: customer@rentit.com / Customer@@123
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

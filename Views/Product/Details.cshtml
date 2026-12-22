@@ -1,0 +1,46 @@
+@model Product
+@{ ViewData["Title"] = Model.Title; }
+
+<div class="container py-5">
+    <div class="row g-4">
+        <div class="col-lg-6">
+            <img src="@Model.ImageUrl" class="img-fluid rounded-4 shadow-sm w-100" style="max-height:450px;object-fit:cover;" />
+        </div>
+        <div class="col-lg-6">
+            <h1 class="fw-bold">@Model.Title</h1>
+            <div class="mb-2">
+                <span class="badge bg-warning text-dark"><i class="bi bi-star-fill"></i> @Model.AverageRating.ToString("0.0")</span>
+                <span class="text-muted ms-2">@Model.ReviewCount reviews</span>
+            </div>
+            <p class="text-muted"><i class="bi bi-geo-alt"></i> @Model.Location</p>
+            <p>@Model.Description</p>
+
+            <div class="card border-0 shadow-sm rounded-4 my-4">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between"><span>Daily Rate</span><strong class="text-primary fs-4">$@Model.PricePerDay</strong></div>
+                    @if (Model.PricePerWeek.HasValue)
+                    {
+                        <div class="d-flex justify-content-between mt-1"><span>Weekly Rate</span><strong>$@Model.PricePerWeek</strong></div>
+                    }
+                    @if (Model.PricePerMonth.HasValue)
+                    {
+                        <div class="d-flex justify-content-between mt-1"><span>Monthly Rate</span><strong>$@Model.PricePerMonth</strong></div>
+                    }
+                    <hr />
+                    <div class="d-flex justify-content-between"><span>Security Deposit</span><strong>$@Model.SecurityDeposit</strong></div>
+                </div>
+            </div>
+
+            @if (User.IsInRole("Customer"))
+            {
+                <a asp-controller="Rental" asp-action="Booking" asp-route-id="@Model.Id" class="btn btn-primary btn-lg w-100">
+                    <i class="bi bi-calendar-check"></i> Rent Now
+                </a>
+            }
+            else if (!User.Identity!.IsAuthenticated)
+            {
+                <a asp-controller="Account" asp-action="Login" class="btn btn-primary btn-lg w-100">Login to Rent</a>
+            }
+        </div>
+    </div>
+</div>
