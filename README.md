@@ -362,4 +362,3 @@ dotnet ./publish/ProductRentingSystem.dll
 
 ---
 
-That's it — **single file**, copy everything between the code fences into `README.md` and push to GitHub. It'll render beautifully with all the sections, tables, emojis, and code blocks ready to impress. 🚀
